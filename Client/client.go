@@ -22,5 +22,5 @@ func main() {
 		log.Fatalf("WE DID NOT RECIEVE OR FAILED TO SEND")
 	}
 
-	client.SendMessage(context.Background(), &proto.Message{Message: "Hello"})
+	client.ClientSend(context.Background(), &proto.Message{Message: "WORLD"})
 }

@@ -3,8 +3,10 @@ package main
 import (
 	proto "ITUserver/grpc"
 	"context"
+	"fmt"
 	"log"
 	"net"
+	"time"
 
 	"google.golang.org/grpc"
 )
@@ -14,17 +16,18 @@ type ITU_databaseServer struct {
 	messages []string
 }
 
-func (s *ITU_databaseServer) GetMessages(ctx context.Context, in *proto.Empty) (*proto.Message, error) {
-	return &proto.Message{Message: s.messages}, nil
+// func (s *ITU_databaseServer) GetMessages(ctx context.Context, in *proto.Empty) (*proto.Message, error) {
+//	return &proto.Message{Message: s.messages}, nil
+// }
+
+func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
+	s.messages = append(s.messages, msg.Message)
+	return &proto.Empty{}, nil
 }
 
 func main() {
 	server := &ITU_databaseServer{messages: []string{}}
-	server.messages = append(server.messages, "Message 1")
-	server.messages = append(server.messages, "Message 2")
-	server.messages = append(server.messages, "Message 3")
-	server.messages = append(server.messages, "Message 4")
-
+	go printMessages(server)
 	server.start_server()
 }
 
@@ -41,4 +44,12 @@ func (s *ITU_databaseServer) start_server() {
 	proto.RegisterITUDatabaseServer(grpcserver, s)
 
 	err = grpcserver.Serve(listener)
+}
+
+func printMessages(server *ITU_databaseServer) {
+	for {
+		fmt.Println(server.messages)
+
+		time.Sleep(3 * time.Second)
+	}
 }
