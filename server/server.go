@@ -18,10 +18,6 @@ func (s *ITU_databaseServer) GetMessages(ctx context.Context, in *proto.Empty) (
 	return &proto.Message{Message: s.messages}, nil
 }
 
-func (s *ITU_databaseServer) SendMessages(ctx context.Context, in *proto.Message) (*proto.Empty, error) {
-	
-}
-
 func main() {
 	server := &ITU_databaseServer{messages: []string{}}
 	server.messages = append(server.messages, "Message 1")
