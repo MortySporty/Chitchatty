@@ -4,6 +4,7 @@ import (
 	proto "ITUserver/grpc"
 	"context"
 	"log"
+	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -22,5 +23,21 @@ func main() {
 		log.Fatalf("WE DID NOT RECIEVE OR FAILED TO SEND")
 	}
 
-	client.ClientSend(context.Background(), &proto.Message{Message: "WORLD"})
+	// send
+	bla := []string{"2"}
+	client.ClientSend(context.Background(), &proto.Message{Message: bla})
+
+	for {
+		// recieve from server
+		messages, err := client.ServerSend(context.Background(), &proto.Empty{})
+		if err != nil {
+		}
+
+		time.Sleep(2 * time.Second)
+
+		// print from messages in server
+		for _, message := range messages.Message {
+			log.Println(" - " + message)
+		}
+	}
 }

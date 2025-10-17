@@ -16,18 +16,18 @@ type ITU_databaseServer struct {
 	messages []string
 }
 
-// func (s *ITU_databaseServer) GetMessages(ctx context.Context, in *proto.Empty) (*proto.Message, error) {
-//	return &proto.Message{Message: s.messages}, nil
-// }
-
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
-	s.messages = append(s.messages, msg.Message)
+	s.messages = append(s.messages, msg.Message...)
 	return &proto.Empty{}, nil
+}
+
+func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*proto.Message, error) {
+	return &proto.Message{Message: s.messages}, nil
 }
 
 func main() {
 	server := &ITU_databaseServer{messages: []string{}}
-	go printMessages(server)
+	// go printMessages(server)
 	server.start_server()
 }
 
@@ -47,6 +47,7 @@ func (s *ITU_databaseServer) start_server() {
 }
 
 func printMessages(server *ITU_databaseServer) {
+	// This method is only for testing messages are recieved on server. Messages should NOT be displayed here
 	for {
 		fmt.Println(server.messages)
 
