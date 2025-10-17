@@ -24,7 +24,9 @@ func main() {
 
 	messages, err := client.GetMessages(context.Background(), &proto.Empty{})
 
-	for _, message := range messages.Message {
-		log.Println(" - " + message)
-	}
+	client.SendMessages(context.Background(), &proto.Message{bla, "Bla"})
+
+	// for _, message := range messages.Message {
+	// 	log.Println(" - " + message)
+	//}
 }

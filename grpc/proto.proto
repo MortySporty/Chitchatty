@@ -6,11 +6,12 @@ message Message {
   // That field is like an array or list.
   // It can contain zero, one, or many values of the given type.
 
-  repeated string message = 1;
+  string message = 1;
 }
 
 message Empty{}
 
  service ITUDatabase {
-   rpc GetMessages (Empty) returns (Message) {}; // A method which can be used by other classes
+   rpc GetMessages (Empty) returns (Message) {};
+   rpc SendMessage (Message) returns (Empty) {};
  }
