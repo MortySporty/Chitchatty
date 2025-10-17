@@ -13,5 +13,5 @@ message Empty{}
 
  service ITUDatabase {
    rpc GetMessages (Empty) returns (Message) {};
-   rpc SendMessage (Message) returns (Empty) {};
+   rpc ClientSend (Message) returns (Empty) {};
  }

@@ -20,7 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	ITUDatabase_GetMessages_FullMethodName = "/ITUDatabase/GetMessages"
-	ITUDatabase_SendMessage_FullMethodName = "/ITUDatabase/SendMessage"
+	ITUDatabase_ClientSend_FullMethodName  = "/ITUDatabase/ClientSend"
 )
 
 // ITUDatabaseClient is the client API for ITUDatabase service.
@@ -28,7 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ITUDatabaseClient interface {
 	GetMessages(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*Message, error)
-	SendMessage(ctx context.Context, in *Message, opts ...grpc.CallOption) (*Empty, error)
+	ClientSend(ctx context.Context, in *Message, opts ...grpc.CallOption) (*Empty, error)
 }
 
 type iTUDatabaseClient struct {
@@ -49,10 +49,10 @@ func (c *iTUDatabaseClient) GetMessages(ctx context.Context, in *Empty, opts ...
 	return out, nil
 }
 
-func (c *iTUDatabaseClient) SendMessage(ctx context.Context, in *Message, opts ...grpc.CallOption) (*Empty, error) {
+func (c *iTUDatabaseClient) ClientSend(ctx context.Context, in *Message, opts ...grpc.CallOption) (*Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Empty)
-	err := c.cc.Invoke(ctx, ITUDatabase_SendMessage_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, ITUDatabase_ClientSend_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +64,7 @@ func (c *iTUDatabaseClient) SendMessage(ctx context.Context, in *Message, opts .
 // for forward compatibility.
 type ITUDatabaseServer interface {
 	GetMessages(context.Context, *Empty) (*Message, error)
-	SendMessage(context.Context, *Message) (*Empty, error)
+	ClientSend(context.Context, *Message) (*Empty, error)
 	mustEmbedUnimplementedITUDatabaseServer()
 }
 
@@ -78,8 +78,8 @@ type UnimplementedITUDatabaseServer struct{}
 func (UnimplementedITUDatabaseServer) GetMessages(context.Context, *Empty) (*Message, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMessages not implemented")
 }
-func (UnimplementedITUDatabaseServer) SendMessage(context.Context, *Message) (*Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SendMessage not implemented")
+func (UnimplementedITUDatabaseServer) ClientSend(context.Context, *Message) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ClientSend not implemented")
 }
 func (UnimplementedITUDatabaseServer) mustEmbedUnimplementedITUDatabaseServer() {}
 func (UnimplementedITUDatabaseServer) testEmbeddedByValue()                     {}
@@ -120,20 +120,20 @@ func _ITUDatabase_GetMessages_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ITUDatabase_SendMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ITUDatabase_ClientSend_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Message)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ITUDatabaseServer).SendMessage(ctx, in)
+		return srv.(ITUDatabaseServer).ClientSend(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ITUDatabase_SendMessage_FullMethodName,
+		FullMethod: ITUDatabase_ClientSend_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ITUDatabaseServer).SendMessage(ctx, req.(*Message))
+		return srv.(ITUDatabaseServer).ClientSend(ctx, req.(*Message))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -150,8 +150,8 @@ var ITUDatabase_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ITUDatabase_GetMessages_Handler,
 		},
 		{
-			MethodName: "SendMessage",
-			Handler:    _ITUDatabase_SendMessage_Handler,
+			MethodName: "ClientSend",
+			Handler:    _ITUDatabase_ClientSend_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
