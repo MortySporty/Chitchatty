@@ -22,11 +22,5 @@ func main() {
 		log.Fatalf("WE DID NOT RECIEVE OR FAILED TO SEND")
 	}
 
-	messages, err := client.GetMessages(context.Background(), &proto.Empty{})
-
-	client.SendMessages(context.Background(), &proto.Message{bla, "Bla"})
-
-	// for _, message := range messages.Message {
-	// 	log.Println(" - " + message)
-	//}
+	client.SendMessage(context.Background(), &proto.Message{Message: "Hello"})
 }

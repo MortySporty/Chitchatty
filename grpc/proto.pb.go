@@ -23,7 +23,7 @@ const (
 
 type Message struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Message       []string               `protobuf:"bytes,1,rep,name=message,proto3" json:"message,omitempty"`
+	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -58,11 +58,11 @@ func (*Message) Descriptor() ([]byte, []int) {
 	return file_proto_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Message) GetMessage() []string {
+func (x *Message) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
-	return nil
+	return ""
 }
 
 type Empty struct {
@@ -107,11 +107,11 @@ const file_proto_proto_rawDesc = "" +
 	"\n" +
 	"\vproto.proto\"#\n" +
 	"\aMessage\x12\x18\n" +
-	"\amessage\x18\x01 \x03(\tR\amessage\"\a\n" +
-	"\x05Empty2R\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\"\a\n" +
+	"\x05Empty2S\n" +
 	"\vITUDatabase\x12!\n" +
-	"\vGetMessages\x12\x06.Empty\x1a\b.Message\"\x00\x12 \n" +
-	"\fSendMessages\x12\b.Message\x1a\x06.EmptyB\x18Z\x16ITUDataBase/grpc/protob\x06proto3"
+	"\vGetMessages\x12\x06.Empty\x1a\b.Message\"\x00\x12!\n" +
+	"\vSendMessage\x12\b.Message\x1a\x06.Empty\"\x00B\x18Z\x16ITUDataBase/grpc/protob\x06proto3"
 
 var (
 	file_proto_proto_rawDescOnce sync.Once
@@ -132,9 +132,9 @@ var file_proto_proto_goTypes = []any{
 }
 var file_proto_proto_depIdxs = []int32{
 	1, // 0: ITUDatabase.GetMessages:input_type -> Empty
-	0, // 1: ITUDatabase.SendMessages:input_type -> Message
+	0, // 1: ITUDatabase.SendMessage:input_type -> Message
 	0, // 2: ITUDatabase.GetMessages:output_type -> Message
-	1, // 3: ITUDatabase.SendMessages:output_type -> Empty
+	1, // 3: ITUDatabase.SendMessage:output_type -> Empty
 	2, // [2:4] is the sub-list for method output_type
 	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
