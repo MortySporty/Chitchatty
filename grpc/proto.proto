@@ -5,9 +5,11 @@ message Message {
   // In a .proto file, when you declare a field as repeated, it means:
   // That field is like an array or list.
   // It can contain zero, one, or many values of the given type.
-
   repeated string message = 1;
+  int32 tick = 2;
 }
+
+
 
 message Empty{}
 

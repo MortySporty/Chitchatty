@@ -1,4 +1,4 @@
-package server
+package main
 
 import (
 	proto "ITUserver/grpc"
@@ -14,10 +14,12 @@ import (
 type ITU_databaseServer struct {
 	proto.UnimplementedITUDatabaseServer
 	messages []string
+	tick     int32
 }
 
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
 	s.messages = append(s.messages, msg.Message...)
+	s.tick = msg.Tick
 	return &proto.Empty{}, nil
 }
 
@@ -33,10 +35,10 @@ func main() {
 
 func (s *ITU_databaseServer) start_server() {
 	grpcserver := grpc.NewServer()
-	listener, err := net.Listen("tcp", ":8000")
+	listener, err := net.Listen("tcp", ":8080")
 
 	if err != nil {
-		log.Fatalf("SERVER WONT WORK")
+		log.Fatalf("SERVER WONT WORK", err)
 	}
 
 	log.Println("Server Started")

@@ -1,4 +1,4 @@
-package server
+package main
 
 import "sync"
 
@@ -25,4 +25,8 @@ func NewClock() *Clock {
 		Value: 0,
 		Mutex: &sync.Mutex{},
 	}
+}
+
+func (clock *Clock) GetTime() int32 {
+	return clock.Value
 }
