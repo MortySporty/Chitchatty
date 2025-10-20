@@ -15,7 +15,7 @@ import (
 )
 
 func main() {
-	conn, err := grpc.NewClient("localhost:8000", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient("localhost:8080", grpc.WithTransportCredentials(insecure.NewCredentials()))
 
 	// WAIT GROUP
 	group := sync.WaitGroup{}
@@ -29,7 +29,6 @@ func main() {
 
 	// CREATE CLOCK
 	var clock = NewClock()
-	// DET VAR HER VI NÅEDE TIL ------------------------------------------------------------------------
 
 	// CREATE USER
 	var ClientName = createUser(client, clock)
@@ -38,27 +37,48 @@ func main() {
 		log.Fatalf("WE DID NOT RECIEVE OR FAILED TO SEND")
 	}
 
-	go recieve(client, &group, ClientName, clock)
+	go receive(client, &group, clock)
 	go send(client, ClientName, clock)
 
 	group.Wait()
 }
 
-func recieve(client proto.ITUDatabaseClient, group *sync.WaitGroup, ClientName string, clock *Clock) {
+func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock) {
+	defer group.Done() // only once
 	for {
-		// recieve from server
-
-		messages, err := client.ServerSend(context.Background(), &proto.Empty{})
+		messageReceived, err := client.ServerSend(context.Background(), &proto.Empty{})
 		if err != nil {
+			log.Println("Error receiving:", err)
+			time.Sleep(5 * time.Second)
+			continue
 		}
 
-		// print from messages in server
-		for _, message := range messages.Message {
+		if messageReceived == nil || messageReceived.Message == nil {
+			time.Sleep(5 * time.Second)
+			continue
+		}
+
+		messages := messageReceived.Message
+		globaltick := messageReceived.Tick
+
+		start := int(clock.GetTime())
+		end := int(globaltick)
+		if start < 0 {
+			start = 0
+		}
+		if end > len(messages) {
+			end = len(messages)
+		}
+		if start > end {
+			start = end
+		}
+
+		for _, message := range messages[start:end] {
 			log.Println(" - " + message)
 		}
 
+		clock.UpdateClock(globaltick)
 		time.Sleep(5 * time.Second)
-		group.Done()
 	}
 }
 
@@ -72,13 +92,19 @@ func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
 		if input == "quit" {
 			StringSplice := []string{}
 			StringSplice = append(StringSplice, ClientName+" QUIT THE CHAT")
-			client.ClientSend(context.Background(), &proto.Message{Message: StringSplice})
+			client.ClientSend(context.Background(), &proto.Message{
+				Message: StringSplice,
+				Tick:    clock.GetTime(),
+			})
 			os.Exit(0)
 		}
 
 		StringSplice := []string{}
 		StringSplice = append(StringSplice, input)
-		client.ClientSend(context.Background(), &proto.Message{Message: StringSplice})
+		client.ClientSend(context.Background(), &proto.Message{
+			Message: StringSplice,
+			Tick:    clock.GetTime(),
+		})
 
 	}
 }

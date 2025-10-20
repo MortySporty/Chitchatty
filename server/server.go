@@ -6,25 +6,31 @@ import (
 	"fmt"
 	"log"
 	"net"
-	"time"
+	"time"ls
+
 
 	"google.golang.org/grpc"
 )
 
 type ITU_databaseServer struct {
 	proto.UnimplementedITUDatabaseServer
-	messages []string
-	tick     int32
+	messages   []string
+	globalTick int32
 }
 
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
 	s.messages = append(s.messages, msg.Message...)
-	s.tick = msg.Tick
+	if s.globalTick < msg.Tick {
+		s.globalTick = msg.Tick
+	}
 	return &proto.Empty{}, nil
 }
 
 func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*proto.Message, error) {
-	return &proto.Message{Message: s.messages}, nil
+	return &proto.Message{
+		Message: s.messages,
+		Tick:    s.globalTick,
+	}, nil
 }
 
 func main() {
