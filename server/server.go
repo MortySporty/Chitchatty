@@ -30,9 +30,12 @@ func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message)
 	s.messages = append(s.messages, newTuple)
 
 	// Maintain Lamport global tick properly
+	oldTick := s.globalTick
 	if s.globalTick < msg.Tick {
 		s.globalTick = msg.Tick
 	}
+
+	log.Printf("[Server] EVENT=TickUpdate OldTick=%d NewTick=%d", oldTick, s.globalTick)
 
 	sort.Slice(s.messages, func(i, j int) bool {
 		return s.messages[i].timeStamp < s.messages[j].timeStamp
@@ -46,6 +49,8 @@ func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*
 	for _, t := range s.messages {
 		allMessages = append(allMessages, t.text...) // Sender kun beskeder
 	}
+
+	log.Printf("[Server] EVENT=Broadcast MessageCount=%d GlobalTick=%d", len(allMessages), s.globalTick)
 
 	return &proto.Message{
 		Message: allMessages,
@@ -66,7 +71,7 @@ func (s *ITU_databaseServer) start_server() {
 		log.Fatalf("SERVER WONT WORK", err)
 	}
 
-	log.Println("Server Started")
+	log.Println("[Server] EVENT=Startup Status=OK Port=8080")
 
 	proto.RegisterITUDatabaseServer(grpcserver, s)
 
