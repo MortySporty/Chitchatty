@@ -18,6 +18,8 @@ type ITU_databaseServer struct {
 }
 
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
+
+	fmt.Println("Appending messages:", msg.Message)
 	s.messages = append(s.messages, msg.Message...)
 
 	if s.globalTick < msg.Tick {
