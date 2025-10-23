@@ -83,14 +83,20 @@ func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock
 }
 
 func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
+	fmt.Print("Welcome to ChitChat. Write 'quit' to exit\n")
 	for {
+		// scanner start
 		Scanner := bufio.NewScanner(os.Stdin)
+		fmt.Print("Write a message: ")
 		Scanner.Scan()
 		input := Scanner.Text()
-		input = ClientName + ": " + input
 
+		StringSplice := []string{}
+
+		// quit logic
 		if input == "quit" {
-			StringSplice := []string{}
+			fmt.Println("ChitChat was closed. Have a good day :)")
+
 			StringSplice = append(StringSplice, ClientName+" QUIT THE CHAT")
 			client.ClientSend(context.Background(), &proto.Message{
 				Message: StringSplice,
@@ -99,13 +105,13 @@ func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
 			os.Exit(0)
 		}
 
-		StringSplice := []string{}
+		// post logic
+		input = ClientName + ": " + input
 		StringSplice = append(StringSplice, input)
 		client.ClientSend(context.Background(), &proto.Message{
 			Message: StringSplice,
 			Tick:    clock.GetTime(),
 		})
-
 	}
 }
 

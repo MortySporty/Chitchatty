@@ -6,8 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net"
-	"time"ls
-
+	"time"
 
 	"google.golang.org/grpc"
 )
@@ -19,7 +18,10 @@ type ITU_databaseServer struct {
 }
 
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
+
+	fmt.Println("Appending messages:", msg.Message)
 	s.messages = append(s.messages, msg.Message...)
+
 	if s.globalTick < msg.Tick {
 		s.globalTick = msg.Tick
 	}
