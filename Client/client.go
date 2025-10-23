@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 	"sync"
 	"time"
 
@@ -90,12 +91,12 @@ func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
 		}
 
 		StringSplice := []string{}
-		StringSplice = append(StringSplice, input)
+		StringSplice = append(StringSplice, input+"(LOGICAL TIME: "+strconv.Itoa(int(clock.GetTime()))+")")
+		clock.Increment()
 		client.ClientSend(context.Background(), &proto.Message{
 			Message: StringSplice,
 			Tick:    clock.GetTime(),
 		})
-		clock.Increment()
 	}
 }
 
@@ -104,9 +105,15 @@ func createUser(client proto.ITUDatabaseClient, clock *Clock) string {
 	Scanner := bufio.NewScanner(os.Stdin)
 	Scanner.Scan()
 	username := Scanner.Text()
-	StringSplice := []string{}
-	StringSplice = append(StringSplice, username+" JOINED THE CHAT")
-	clock.Increment()
+	messageReceived, err := client.ServerSend(context.Background(), &proto.Empty{})
+	if err != nil {
+		log.Println("Error receiving:", err)
+		time.Sleep(5 * time.Second)
+	}
+	clock.UpdateClock(messageReceived.Tick)
+
+	var StringSplice []string
+	StringSplice = append(StringSplice, username+" JOINED THE CHAT AT LOGICAL TIME: "+strconv.Itoa(int(clock.GetTime())))
 	client.ClientSend(context.Background(), &proto.Message{
 		Message: StringSplice,
 		Tick:    clock.GetTime(),

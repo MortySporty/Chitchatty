@@ -7,7 +7,6 @@ import (
 	"log"
 	"net"
 	"sort"
-	"time"
 
 	"google.golang.org/grpc"
 )
@@ -33,13 +32,12 @@ func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message)
 
 	s.messages = append(s.messages, newTuple)
 
-	s.globalTick = msg.Tick
+	s.globalTick = msg.Tick + 1
 
 	sort.Slice(s.messages, func(i, j int) bool {
 		return s.messages[i].timeStamp < s.messages[j].timeStamp
 	})
 
-	log.Printf("[Server] Received msg '%v' at tick %d, new global tick = %d\n", msg.Message, msg.Tick, s.globalTick) //Debugging
 	return &proto.Empty{}, nil
 }
 
@@ -57,7 +55,6 @@ func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*
 
 func main() {
 	server := &ITU_databaseServer{messages: []tuples{}}
-	// go printMessages(server)
 	server.start_server()
 }
 
@@ -74,13 +71,4 @@ func (s *ITU_databaseServer) start_server() {
 	proto.RegisterITUDatabaseServer(grpcserver, s)
 
 	err = grpcserver.Serve(listener)
-}
-
-func printMessages(server *ITU_databaseServer) {
-	// This method is only for testing messages are recieved on server. Messages should NOT be displayed here
-	for {
-		fmt.Println(server.messages)
-
-		time.Sleep(3 * time.Second)
-	}
 }
