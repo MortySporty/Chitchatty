@@ -3,7 +3,6 @@ package main
 import (
 	proto "ITUserver/grpc"
 	"context"
-	"fmt"
 	"log"
 	"net"
 	"sort"
@@ -23,8 +22,6 @@ type tuples struct {
 }
 
 func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message) (*proto.Empty, error) {
-	fmt.Println("Appending messages:", msg.Message)
-
 	newTuple := tuples{
 		text:      msg.Message,
 		timeStamp: msg.Tick,
@@ -32,7 +29,10 @@ func (s *ITU_databaseServer) ClientSend(ctx context.Context, msg *proto.Message)
 
 	s.messages = append(s.messages, newTuple)
 
-	s.globalTick = msg.Tick + 1
+	// Maintain Lamport global tick properly
+	if s.globalTick < msg.Tick {
+		s.globalTick = msg.Tick
+	}
 
 	sort.Slice(s.messages, func(i, j int) bool {
 		return s.messages[i].timeStamp < s.messages[j].timeStamp
