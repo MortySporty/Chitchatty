@@ -77,6 +77,12 @@ func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
 		Scanner := bufio.NewScanner(os.Stdin)
 		Scanner.Scan()
 		input := Scanner.Text()
+
+		if len(input) > 128 {
+			fmt.Println("Input must be less than 128 characters")
+			return
+		}
+
 		input = ClientName + ": " + input
 
 		if input == "quit" {
