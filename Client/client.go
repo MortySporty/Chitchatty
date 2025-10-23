@@ -44,7 +44,10 @@ func main() {
 }
 
 func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock) {
-	defer group.Done() // only once
+	defer group.Done()
+
+	var lastSeen int
+
 	for {
 		messageReceived, err := client.ServerSend(context.Background(), &proto.Empty{})
 		if err != nil {
@@ -53,32 +56,19 @@ func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock
 			continue
 		}
 
-		if messageReceived == nil || messageReceived.Message == nil {
-			time.Sleep(5 * time.Second)
-			continue
-		}
-
 		messages := messageReceived.Message
 		globaltick := messageReceived.Tick
 
-		start := int(clock.GetTime())
-		end := int(globaltick)
-		if start < 0 {
-			start = 0
-		}
-		if end > len(messages) {
-			end = len(messages)
-		}
-		if start > end {
-			start = end
-		}
-
-		for _, message := range messages[start:end] {
-			log.Println(" - " + message)
+		if lastSeen < len(messages) {
+			newMessages := messages[lastSeen:]
+			for _, message := range newMessages {
+				log.Println(" - " + message)
+			}
+			lastSeen = len(messages)
 		}
 
 		clock.UpdateClock(globaltick)
-		time.Sleep(5 * time.Second)
+		time.Sleep(2 * time.Second)
 	}
 }
 
@@ -105,7 +95,7 @@ func send(client proto.ITUDatabaseClient, ClientName string, clock *Clock) {
 			Message: StringSplice,
 			Tick:    clock.GetTime(),
 		})
-
+		clock.Increment()
 	}
 }
 
