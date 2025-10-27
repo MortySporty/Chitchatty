@@ -1,0 +1,30 @@
+Enter Username: Morten
+2025/10/27 16:35:18  - Morten JOINED THE CHAT AT LOGICAL TIME: 1
+2025/10/27 16:36:02  - Therese JOINED THE CHAT AT LOGICAL TIME: 2
+2025/10/27 16:36:42  - Joakim JOINED THE CHAT AT LOGICAL TIME: 3
+2025/10/27 16:38:46  - Joakim: Hej jeg hedder Joakim. Jeg elsker chokolade og bananer (LOGICAL TIME: 4)
+2025/10/27 16:39:04  - Therese: Wow Joakim. Jeg er mere en dadel-dame selv (LOGICAL TIME: 5)
+2025/10/27 16:39:26  - Morten: Gud hvor er i mærkelige jer to! Nu går jeg altså før therese taler mere om dadler (LOGICAL TIME: 6)
+
+Enter Username: Therese
+2025/10/27 16:36:01  - Morten JOINED THE CHAT AT LOGICAL TIME: 1
+2025/10/27 16:36:01  - Therese JOINED THE CHAT AT LOGICAL TIME: 2
+2025/10/27 16:36:43  - Joakim JOINED THE CHAT AT LOGICAL TIME: 3
+2025/10/27 16:38:47  - Joakim: Hej jeg hedder Joakim. Jeg elsker chokolade og bananer (LOGICAL TIME: 4)
+2025/10/27 16:39:03  - Therese: Wow Joakim. Jeg er mere en dadel-dame selv (LOGICAL TIME: 5)
+2025/10/27 16:39:25  - Morten: Gud hvor er i mærkelige jer to! Nu går jeg altså før therese taler mere om dadler (LOGICAL TIME: 6)
+2025/10/27 16:39:37  - Morten QUIT THE CHAT (LOGICAL TIME: 7)
+2025/10/27 16:40:19  - Joakim: Lol manner. tænk han ikke er en dadel mand xD  (LOGICAL TIME: 8)
+2025/10/27 16:40:47  - Therese: Anyway prøv lige at se det her billede af min gaming stol! den giver vild fps (LOGICAL TIME: 9)
+
+Enter Username: Joakim
+2025/10/27 16:36:42  - Morten JOINED THE CHAT AT LOGICAL TIME: 1
+2025/10/27 16:36:42  - Therese JOINED THE CHAT AT LOGICAL TIME: 2
+2025/10/27 16:36:42  - Joakim JOINED THE CHAT AT LOGICAL TIME: 3
+2025/10/27 16:38:46  - Joakim: Hej jeg hedder Joakim. Jeg elsker chokolade og bananer (LOGICAL TIME: 4)
+2025/10/27 16:39:04  - Therese: Wow Joakim. Jeg er mere en dadel-dame selv (LOGICAL TIME: 5)
+2025/10/27 16:39:26  - Morten: Gud hvor er i mærkelige jer to! Nu går jeg altså før therese taler mere om dadler (LOGICAL TIME: 6)
+2025/10/27 16:39:36  - Morten QUIT THE CHAT (LOGICAL TIME: 7)
+2025/10/27 16:40:20  - Joakim: Lol manner. tænk han ikke er en dadel mand xD  (LOGICAL TIME: 8)
+2025/10/27 16:40:48  - Therese: Anyway prøv lige at se det her billede af min gaming stol! den giver vild fps (LOGICAL TIME: 9)
+2025/10/27 16:40:50 - Therese QUIT THE CHAT (LOGICAL TIME: 10)
