@@ -47,12 +47,10 @@ func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock
 	defer group.Done()
 
 	var lastSeen int
-
 	for {
 		messageReceived, err := client.ServerSend(context.Background(), &proto.Empty{})
 		if err != nil {
 			log.Println("Error receiving:", err)
-			time.Sleep(2 * time.Second)
 			continue
 		}
 
