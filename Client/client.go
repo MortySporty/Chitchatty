@@ -8,7 +8,6 @@ import (
 	"log"
 	"os"
 	"sync"
-	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -41,6 +40,8 @@ func main() {
 	go send(client, ClientName, clock)
 
 	group.Wait()
+	for {
+	}
 }
 
 func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock) {
@@ -52,7 +53,6 @@ func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock
 		messageReceived, err := client.ServerSend(context.Background(), &proto.Empty{})
 		if err != nil {
 			log.Println("Error receiving:", err)
-			time.Sleep(2 * time.Second)
 			continue
 		}
 
@@ -70,8 +70,6 @@ func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock
 
 		// Update local clock from server tick
 		clock.UpdateClock(globalTick)
-
-		time.Sleep(2 * time.Second)
 	}
 }
 
