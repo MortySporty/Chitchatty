@@ -62,9 +62,8 @@ func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*
 }
 
 func main() {
-	go shutdown()
-
 	server := &ITU_databaseServer{messages: []tuples{}}
+	go server.shutdown()
 	server.start_server()
 }
 
@@ -77,14 +76,14 @@ func (s *ITU_databaseServer) start_server() {
 		log.Fatalf("SERVER WONT WORK", err)
 	}
 
-	log.Println("[Server] EVENT=Startup Status=OK Port=8080")
+	log.Printf("[Server] EVENT=Startup Status=OK Port=8080 GlobalTick=%d", s.globalTick)
 
 	proto.RegisterITUDatabaseServer(grpcserver, s)
 
 	err = grpcserver.Serve(listener)
 }
 
-func shutdown() {
+func (s *ITU_databaseServer) shutdown() {
 	scanner := bufio.NewScanner(os.Stdin)
 	fmt.Println("Input 'quit' to exit the server")
 
@@ -93,7 +92,7 @@ func shutdown() {
 		input := scanner.Text()
 
 		if input == "quit" {
-			log.Println("[Server] EVENT=Shutdown Status=OK UserInitiated=True")
+			log.Printf("[Server] EVENT=Shutdown Status=OK UserInitiated=True GlobalTick=%d", s.globalTick)
 			os.Exit(0)
 		}
 	}
