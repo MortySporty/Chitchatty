@@ -2,9 +2,12 @@ package main
 
 import (
 	proto "ITUserver/grpc"
+	"bufio"
 	"context"
+	"fmt"
 	"log"
 	"net"
+	"os"
 	"sort"
 
 	"google.golang.org/grpc"
@@ -59,11 +62,14 @@ func (s *ITU_databaseServer) ServerSend(ctx context.Context, in *proto.Empty) (*
 }
 
 func main() {
+	go shutdown()
+
 	server := &ITU_databaseServer{messages: []tuples{}}
 	server.start_server()
 }
 
 func (s *ITU_databaseServer) start_server() {
+
 	grpcserver := grpc.NewServer()
 	listener, err := net.Listen("tcp", ":8080")
 
@@ -76,4 +82,19 @@ func (s *ITU_databaseServer) start_server() {
 	proto.RegisterITUDatabaseServer(grpcserver, s)
 
 	err = grpcserver.Serve(listener)
+}
+
+func shutdown() {
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println("Input 'quit' to exit the server")
+
+	for {
+		scanner.Scan()
+		input := scanner.Text()
+
+		if input == "quit" {
+			log.Println("[Server] EVENT=Shutdown Status=OK UserInitiated=True")
+			os.Exit(0)
+		}
+	}
 }
