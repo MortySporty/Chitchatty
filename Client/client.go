@@ -41,6 +41,8 @@ func main() {
 	go send(client, ClientName, clock)
 
 	group.Wait()
+	for {
+	}
 }
 
 func receive(client proto.ITUDatabaseClient, group *sync.WaitGroup, clock *Clock) {
